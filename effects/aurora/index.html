@@ -4799,5 +4799,123 @@ window.AstralEngine = (function () {
   }, 15000);
 })();
 </script>
+<style id="gift-star-veil-style">
+#gift-star-veil{position:fixed;inset:0;z-index:9999;width:100%;height:100%;background:radial-gradient(circle at 50% 42%,#241630 0,#0b0b18 46%,#020308 100%);opacity:1;transition:opacity .6s ease;pointer-events:none}
+#gift-star-veil.is-leaving{opacity:0}
+</style>
+<canvas id="gift-star-veil" aria-hidden="true"></canvas>
+<script>
+(() => {
+  const readySelector = "#ignite-overlay.ignited";
+  const maxMs = 9000;
+  const texts = ["圣诞快乐", "Merry Christmas"];
+  const canvas = document.querySelector("#gift-star-veil");
+  const ctx = canvas.getContext("2d");
+  let width = 0, height = 0, ratio = 1, cycle = -1, particles = [], stars = [];
+  let fadeStart = null, started = performance.now();
+
+  function sample(text) {
+    const off = document.createElement("canvas");
+    off.width = width;
+    off.height = height;
+    const octx = off.getContext("2d", { willReadFrequently: true });
+    const chinese = /[^\x00-\x7F]/.test(text);
+    const size = Math.min(chinese ? width * 0.205 : width * 0.15, chinese ? 92 : 68);
+    octx.textAlign = "center";
+    octx.textBaseline = "middle";
+    octx.font = chinese
+      ? '700 ' + size + 'px "Microsoft YaHei","PingFang SC",sans-serif'
+      : 'italic 600 ' + size + 'px Georgia,"Times New Roman",serif';
+    octx.fillStyle = "#fff";
+    octx.fillText(text, width / 2, height * 0.45);
+    const pixels = octx.getImageData(0, 0, width, height).data;
+    const step = Math.max(3, Math.round(width / 125));
+    const points = [];
+    for (let y = 0; y < height; y += step) {
+      for (let x = 0; x < width; x += step) {
+        if (pixels[(y * width + x) * 4 + 3] > 110) points.push({ x, y });
+      }
+    }
+    return points.map((point, i) => ({
+      tx: point.x,
+      ty: point.y,
+      x: Math.random() * width,
+      y: Math.random() * height,
+      delay: (i % 17) * 28,
+      size: 1 + Math.random() * 2,
+      color: ["#fff7d9", "#ffd9a1", "#d9c7ff", "#ffffff"][i % 4],
+      phase: Math.random() * Math.PI * 2,
+    }));
+  }
+
+  function resize() {
+    ratio = Math.min(devicePixelRatio || 1, 2);
+    width = innerWidth;
+    height = innerHeight;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    stars = Array.from({ length: 95 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      a: 0.18 + Math.random() * 0.65,
+      s: 0.5 + Math.random() * 1.6,
+      p: Math.random() * Math.PI * 2,
+    }));
+    cycle = -1;
+  }
+
+  function draw(now) {
+    const elapsed = now - started;
+    ctx.clearRect(0, 0, width, height);
+    for (const star of stars) {
+      const a = star.a * (0.62 + 0.38 * Math.sin(now * 0.0015 + star.p));
+      ctx.fillStyle = "rgba(218,225,255," + a + ")";
+      ctx.beginPath();
+      ctx.arc(star.x, star.y, star.s, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    const local = elapsed % 3600;
+    const nextCycle = Math.floor(elapsed / 3600);
+    if (nextCycle !== cycle) {
+      cycle = nextCycle;
+      particles = sample(texts[cycle % texts.length]);
+    }
+    const fadeOut = local > 3000 ? 1 - (local - 3000) / 600 : 1;
+    for (const p of particles) {
+      const appear = Math.max(0, Math.min(1, (local - p.delay) / 760));
+      const ease = 1 - Math.pow(1 - appear, 3);
+      const x = p.x + (p.tx - p.x) * ease;
+      const y = p.y + (p.ty - p.y) * ease;
+      const twinkle = 0.66 + 0.34 * Math.sin(now * 0.004 + p.phase);
+      ctx.globalAlpha = Math.max(0, ease * fadeOut * twinkle);
+      ctx.fillStyle = p.color;
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.arc(x, y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    const ready = Boolean(document.querySelector(readySelector));
+    if (fadeStart === null && ((ready && elapsed > 3200) || elapsed > maxMs)) {
+      fadeStart = now;
+      canvas.classList.add("is-leaving");
+    }
+    if (fadeStart !== null && now - fadeStart > 650) {
+      canvas.remove();
+      return;
+    }
+    requestAnimationFrame(draw);
+  }
+
+  addEventListener("resize", resize, { passive: true });
+  resize();
+  requestAnimationFrame(draw);
+})();
+</script>
 </body>
 </html>
