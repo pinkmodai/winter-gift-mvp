@@ -15,7 +15,7 @@
       "note": "礼盒已经系好，只等你亲手打开",
       "effectName": "星河圣诞树",
       "shortName": "星河",
-      "effectUrl": "./effects/galaxy/?autostart=1&clean=1&v=weighted1",
+      "effectUrl": "./effects/galaxy/?autostart=1&clean=1&v=dynamic1",
       "theme": {
         "accent": "#ffd66b",
         "accentSoft": "#fff0bf",
@@ -40,7 +40,7 @@
       "note": "轻触后，一粒光点会开始生长成整棵圣诞树",
       "effectName": "鎏金星河 · 圣夜织梦",
       "shortName": "圣夜织梦",
-      "effectUrl": "./effects/starlit-dream/?mute&q=0.75&step=2&clean=1&v=weighted1",
+      "effectUrl": "./effects/starlit-dream/?mute&q=0.75&step=2&clean=1&v=dynamic1",
       "theme": {
         "accent": "#ffd37a",
         "accentSoft": "#fff0c8",
@@ -65,7 +65,7 @@
       "note": "从宇宙大爆炸到晶钻成树，完整过程会自动开始",
       "effectName": "星河凝树 · 宇宙水晶",
       "shortName": "宇宙水晶",
-      "effectUrl": "./effects/cosmic-crystal/?clean=1&v=weighted1",
+      "effectUrl": "./effects/cosmic-crystal/?clean=1&v=dynamic1",
       "theme": {
         "accent": "#d9e8ff",
         "accentSoft": "#f5f9ff",
@@ -90,7 +90,7 @@
       "note": "轻触后，星光会先汇聚成祝福，再开始生成圣诞树",
       "effectName": "极光圣诞树",
       "shortName": "极光",
-      "effectUrl": "./effects/aurora/?autostart=1&clean=1&v=weighted1",
+      "effectUrl": "./effects/aurora/?autostart=1&clean=1&v=dynamic1",
       "theme": {
         "accent": "#ffd58a",
         "accentSoft": "#ffe9bc",
@@ -115,7 +115,7 @@
       "note": "轻触后，电影级星落与圣诞树生成会自动开场",
       "effectName": "Starfall · 星落剧场",
       "shortName": "星落剧场",
-      "effectUrl": "./effects/starfall/?scene=christmas&clean=1&v=weighted1",
+      "effectUrl": "./effects/starfall/?scene=christmas&clean=1&v=dynamic1",
       "theme": {
         "accent": "#ffd0a6",
         "accentSoft": "#fff0e1",
@@ -140,7 +140,7 @@
       "note": "礼盒、碎晶与圣诞树会完整地为你演绎",
       "effectName": "Pink Crystal · 粉晶树",
       "shortName": "粉晶树",
-      "effectUrl": "./effects/pink-crystal/?code=0&clean=1&v=weighted1",
+      "effectUrl": "./effects/pink-crystal/?code=0&clean=1&v=dynamic1",
       "theme": {
         "accent": "#ffc3e3",
         "accentSoft": "#fff0f8",
