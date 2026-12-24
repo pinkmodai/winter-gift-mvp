@@ -62,7 +62,7 @@
       "note": "轻触封印，让属于你的星尘慢慢亮起来",
       "effectName": "星尘圣诞树",
       "shortName": "星尘",
-      "effectUrl": "./effects/stardust/?quality=low&inspect=1&autostart=1&fast=1&clean=1",
+      "effectUrl": "./effects/stardust/?clean=1",
       "theme": {
         "accent": "#bfefff",
         "accentSoft": "#effcff",
