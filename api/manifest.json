@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:38:18.682Z",
+  "generatedAt": "2026-12-24T12:50:07.819Z",
   "version": 1,
   "publicEntryUrl": "./",
   "gifts": {
@@ -11,17 +11,21 @@
       "effectName": "星河圣诞树",
       "effectUrl": "./effects/galaxy/?autostart=1&clean=1"
     },
-    "stardust": {
-      "effectName": "星尘圣诞树",
-      "effectUrl": "./effects/stardust/?clean=1"
+    "starlit-dream": {
+      "effectName": "鎏金星河 · 圣夜织梦",
+      "effectUrl": "./effects/starlit-dream/?mute&q=0.75&step=2&clean=1"
     },
-    "aurora-letter": {
-      "effectName": "极光来信圣诞树",
-      "effectUrl": "./effects/aurora-letter/?preview=1&autostart=1&lite=1&clean=1"
+    "cosmic-crystal": {
+      "effectName": "星河凝树 · 宇宙水晶",
+      "effectUrl": "./effects/cosmic-crystal/?clean=1"
     },
-    "warm-winter": {
-      "effectName": "暖冬星河圣诞树",
-      "effectUrl": "./effects/warm-winter/?skipIntro=1&autostart=1&clean=1"
+    "aurora-wish": {
+      "effectName": "Aurora Wish · 极光许愿树",
+      "effectUrl": "./effects/aurora-wish/?clean=1"
+    },
+    "starfall": {
+      "effectName": "Starfall · 星落剧场",
+      "effectUrl": "./effects/starfall/?scene=christmas&clean=1"
     }
   }
 }

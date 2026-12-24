@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#090a0d" />
+    <title>Starfall · 星落剧场</title>
+    <link rel="preload" href="./fonts/geist-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+SC:wght@300;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; color: #f6f8fb; }
+      #curtain { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: #000; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-CL2p0T32.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-D_C6ERbp.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bs256Ur7.css">
+  </head>
+  <body>
+    <div id="app" class="bars">
+      <canvas id="scene" aria-label="Starfall 3D 交互星落剧场"></canvas>
+
+      <div id="stage-veil-top" class="stage-veil" aria-hidden="true"></div>
+      <div id="stage-veil-bottom" class="stage-veil" aria-hidden="true"></div>
+
+      <div id="shutter-flash" class="shutter-flash" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </div>
+
+      <div id="hud" class="hud">
+        <!-- TOP BAR -->
+        <header id="hud-top">
+          <div class="brand-row">
+            <h1 id="brand-mark">
+              <button type="button" id="btn-scenes" class="glass-bar" aria-controls="scene-switcher" aria-expanded="false">
+                <span class="brand-blade" aria-hidden="true"></span>
+                <span class="brand-copy">
+                  <span class="brand-title">STARFALL</span>
+                  <span id="scene-name"></span>
+                </span>
+                <span class="scene-chevron" data-icon="chevronRight" data-size="14" aria-hidden="true"></span>
+              </button>
+            </h1>
+            <div id="community-actions" role="group" aria-label="社区与赞助" hidden>
+              <button type="button" id="btn-group" aria-controls="cpane-group" aria-expanded="false" hidden>社区</button>
+              <span aria-hidden="true" hidden>·</span>
+              <button type="button" id="btn-tip" aria-controls="cpane-tip" aria-expanded="false" hidden>赞助</button>
+            </div>
+          </div>
+
+          <div id="top-tools" class="glass-bar" aria-label="剧场控制">
+            <button
+              type="button"
+              id="btn-audio"
+              class="tool-labeled"
+              aria-expanded="false"
+              aria-pressed="false"
+              aria-label="交响乐章"
+              aria-controls="audio-panel"
+              data-tip="交响乐章 (M)"
+            >
+              <span data-icon="music"></span>
+              <span class="tool-label">乐章</span>
+            </button>
+            <button
+              type="button"
+              id="btn-cinema"
+              class="tool-labeled"
+              aria-pressed="false"
+              aria-label="电影模式"
+              data-tip="2.39:1 电影模式 (C)"
+            >
+              <span data-icon="cinema"></span>
+              <span class="tool-label">影院</span>
+            </button>
+            <span class="bar-divider" aria-hidden="true"></span>
+            <button
+              type="button"
+              id="btn-fullscreen"
+              class="tool-icon"
+              aria-pressed="false"
+              aria-label="切换全屏"
+              data-tip="全屏 (F)"
+            >
+              <span data-icon="maximize"></span>
+            </button>
+            <button
+              type="button"
+              id="btn-pure-view"
+              class="tool-labeled"
+              aria-label="隐藏界面，轻点画面恢复"
+              aria-keyshortcuts="H"
+              data-tip="隐藏界面 (H) · 轻点恢复"
+            >
+              <span data-icon="eyeOff" data-size="16"></span>
+              <span class="tool-label">隐藏</span>
+            </button>
+            <button
+              type="button"
+              id="btn-more"
+              class="tool-icon"
+              aria-expanded="false"
+              aria-controls="tools-panel"
+              aria-label="更多信息"
+              data-tip="更多信息"
+            >
+              <span data-icon="more"></span>
+            </button>
+          </div>
+        </header>
+
+        <nav id="scene-switcher" class="glass-panel" aria-label="切换场景" hidden></nav>
+        <section id="formation-picker" class="glass-panel" aria-label="选择无人机阵型" hidden></section>
+
+        <!-- BOTTOM SYMMETRICAL CRYSTAL WINGS (48px · >=420px Center Corridor) -->
+        <footer id="hud-bottom">
+          <section id="theme-wing" class="glass-bar crystal-wing" aria-label="主题色与创作定制">
+            <div id="theme-beads" class="theme-beads" role="radiogroup" aria-label="光影主题"></div>
+            <span id="theme-name" class="theme-name">赤金烈焰</span>
+            <button
+              type="button"
+              id="btn-studio"
+              class="atelier-btn"
+              aria-expanded="false"
+              aria-controls="studio-blade"
+            >
+              <span data-icon="sparkles" data-size="14"></span>
+              <span>创作定制</span>
+            </button>
+          </section>
+
+          <section id="stage-wing" class="glass-bar crystal-wing" aria-label="剧目演绎控制">
+            <button
+              type="button"
+              id="btn-rotate"
+              class="wing-icon-btn"
+              aria-pressed="true"
+              aria-label="自动环绕"
+              data-tip="自动环绕 (Space)"
+              data-tip-pos="top"
+            >
+              <span data-icon="rotateCw"></span>
+            </button>
+            <button
+              type="button"
+              id="btn-mode"
+              class="mode-step-btn"
+              aria-label="切换剧目形态"
+              data-tip="切换形态 (X)"
+              data-tip-pos="top"
+            >
+              <span id="mode-label" class="mode-step-label">星穹阵</span>
+              <span id="mode-pips" class="mode-pips" aria-hidden="true"></span>
+            </button>
+            <button type="button" id="btn-formations" class="wing-icon-btn" hidden
+              aria-controls="formation-picker" aria-expanded="false" aria-label="选择无人机阵型"
+              data-tip="选择阵型 (1–4)" data-tip-pos="top">
+              <span data-icon="chevronRight" data-size="14" aria-hidden="true"></span>
+            </button>
+            <span class="bar-divider" aria-hidden="true"></span>
+            <button
+              type="button"
+              id="btn-climax"
+              class="atelier-btn climax-btn"
+              aria-pressed="false"
+              data-tip="剧目高潮 (G)"
+              data-tip-pos="top"
+            >
+              <span data-icon="flame" data-size="14"></span>
+              <span id="climax-label">烟花齐射</span>
+            </button>
+          </section>
+        </footer>
+
+        <!-- MOBILE 3-SEGMENT FLOATING DOCK (< 768px) -->
+        <nav id="mobile-dock" class="glass-bar" aria-label="移动端快捷控制">
+          <button type="button" id="mob-btn-stage" class="mdock-btn">
+            <span data-icon="flame" data-size="14"></span>
+            <span id="mob-stage-meta">烟花齐射</span>
+          </button>
+          <span class="bar-divider" aria-hidden="true"></span>
+          <button type="button" id="mob-btn-theme" class="mdock-btn">
+            <span class="mdock-bead" aria-hidden="true"></span>
+            <span id="mob-theme-meta">赤金烈焰</span>
+          </button>
+          <span class="bar-divider" aria-hidden="true"></span>
+          <button type="button" id="mob-btn-studio" class="mdock-btn">
+            <span data-icon="sparkles" data-size="14"></span>
+            <span>创作定制</span>
+          </button>
+        </nav>
+
+        <!-- LEFT FLOATING CREATION BLADE (344px · Blessing / Photos / Share) -->
+        <aside id="studio-blade" class="glass-panel" hidden aria-label="星穹创作工坊">
+          <div class="sheet-handle" data-sheet-handle="studio" aria-hidden="true"></div>
+          <div class="blade-head">
+            <div class="blade-title-group">
+              <span class="blade-eyebrow">CREATION ATELIER</span>
+              <h2 class="blade-title">星穹创作工坊</h2>
+            </div>
+            <div class="blade-actions">
+              <button type="button" id="btn-blade-close" class="circle-btn" aria-label="收起工坊">
+                <span data-icon="close" data-size="14"></span>
+              </button>
+            </div>
+          </div>
+
+          <div id="studio-tabs" class="well-tabs segmented" role="tablist" aria-label="创作分区">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <button type="button" class="well-tab" role="tab" data-tab="blessing" aria-selected="true">祝福</button>
+            <button type="button" class="well-tab" role="tab" data-tab="photos" aria-selected="false">照片</button>
+            <button type="button" class="well-tab" role="tab" data-tab="share" aria-selected="false">分享</button>
+          </div>
+
+          <div class="blade-scroll">
+            <!-- TAB 1: BLESSING -->
+            <form id="pane-blessing" class="blade-pane" autocomplete="off">
+              <div class="field-group">
+                <label class="field-label" for="input-greeting-title">
+                  <span>主标题</span>
+                  <span class="field-hint">贺卡 / 海报</span>
+                </label>
+                <input id="input-greeting-title" class="dls-input" type="text" maxlength="42" placeholder="Happy New Year" />
+              </div>
+
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="input-blessing-to"><span>致语</span></label>
+                  <input id="input-blessing-to" class="dls-input" type="text" maxlength="32" placeholder="TO: 亲爱的你" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="input-blessing-sender"><span>落款</span></label>
+                  <input id="input-blessing-sender" class="dls-input" type="text" maxlength="28" placeholder="星穹之约" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="input-blessing-lines">
+                  <span>星穹寄语</span>
+                  <span class="field-hint">每行一句</span>
+                </label>
+                <textarea id="input-blessing-lines" class="dls-textarea" rows="3" maxlength="240"></textarea>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="input-firework-text">
+                  <span>天际烟花 / 无人机文字</span>
+                  <span class="field-hint">1–12 字</span>
+                </label>
+                <input id="input-firework-text" class="dls-input" type="text" maxlength="12" placeholder="新年快乐" />
+              </div>
+
+              <div class="blade-footer-row">
+                <button type="button" id="btn-blessing-reset" class="ghost-btn">恢复默认</button>
+                <button type="button" id="btn-blessing-preview" class="ghost-btn">
+                  <span data-icon="eye" data-size="13"></span>
+                  <span>预览贺卡</span>
+                </button>
+                <button type="submit" id="btn-blessing-save" class="atelier-btn">保存祝福</button>
+              </div>
+            </form>
+
+            <!-- TAB 2: PHOTOS -->
+            <div id="pane-photos" class="blade-pane" hidden>
+              <div id="photo-scene-callout" class="callout-well" hidden>
+                <div>
+                  <strong>3D 照片星廊仅在「星穹圣诞」星云态呈现</strong>
+                  <span>上传后可一键切至圣诞星云查看悬浮照片环</span>
+                </div>
+                <button type="button" id="btn-goto-christmas-nebula" class="ghost-btn">前往预览</button>
+              </div>
+
+              <div class="photo-toolbar">
+                <span id="photo-count-label" class="field-hint">0 / 25 张</span>
+                <div class="blade-actions">
+                  <button type="button" id="btn-photo-clear" class="ghost-btn">清空</button>
+                  <button type="button" id="btn-photo-upload" class="atelier-btn">
+                    <span data-icon="upload" data-size="13"></span>
+                    <span>上传照片</span>
+                  </button>
+                </div>
+              </div>
+              <input id="photo-input" type="file" accept="image/*" multiple hidden />
+              <div id="photo-grid" class="photo-grid" aria-live="polite"></div>
+            </div>
+
+            <!-- TAB 3: SHARE & POSTER -->
+            <div id="pane-share" class="blade-pane" hidden>
+              <div class="share-qr-well">
+                <canvas id="share-qr-canvas" width="192" height="192" aria-label="专属分享二维码"></canvas>
+                <div class="share-meta">
+                  <strong>专属星落邀请函</strong>
+                  <p id="share-meta-summary">含当前剧目、配色与祝福寄语，扫码即可点亮。</p>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="share-url-input"><span>分享链接</span></label>
+                <div class="share-link-row">
+                  <input id="share-url-input" class="dls-input" type="text" readonly />
+                  <button type="button" id="btn-copy-link" class="ghost-btn">
+                    <span data-icon="copy" data-size="13"></span>
+                    <span>复制</span>
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" id="btn-download-poster" class="atelier-btn">
+                <span data-icon="download" data-size="14"></span>
+                <span>生成 1080×1920 电影海报</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- UPPER-RIGHT AUDIO POPOVER (276px) -->
+        <section id="audio-panel" class="glass-panel" hidden aria-label="交响乐章">
+          <div class="popover-eyebrow">
+            <span>SYMPHONY</span>
+            <span>交响乐章</span>
+          </div>
+          <div class="menu-list">
+            <button type="button" id="btn-sound-switch" class="menu-item" role="switch" aria-checked="false">
+              <span class="menu-ico" data-icon="volume2"></span>
+              <span class="menu-text">环境交响音效</span>
+              <kbd class="menu-kbd">M</kbd>
+              <span class="ui-switch" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="menu-sep"></div>
+          <div id="track-list" class="track-list" role="listbox" aria-label="内置乐章列表"></div>
+          <div class="menu-sep"></div>
+          <button type="button" id="btn-next-track" class="menu-item">
+            <span class="menu-ico" data-icon="skipForward"></span>
+            <span class="menu-text">下一首乐章</span>
+            <kbd class="menu-kbd">N</kbd>
+          </button>
+        </section>
+
+        <!-- UPPER-RIGHT THEATER TOOLS POPOVER (268px) -->
+        <section id="tools-panel" class="glass-panel" hidden aria-label="更多信息">
+          <div id="tools-main" class="menu-list">
+            <div class="popover-eyebrow">
+              <span>THEATER TOOLS</span>
+              <span>更多信息</span>
+            </div>
+
+            <button type="button" id="btn-replay" class="menu-item">
+              <span class="menu-ico" data-icon="play"></span>
+              <span class="menu-text">重播开场序幕</span>
+              <kbd class="menu-kbd">I</kbd>
+            </button>
+            <button type="button" id="btn-reset" class="menu-item">
+              <span class="menu-ico" data-icon="reset"></span>
+              <span class="menu-text">重置观景视角</span>
+              <kbd class="menu-kbd">R</kbd>
+            </button>
+            <button type="button" id="btn-screenshot" class="menu-item">
+              <span class="menu-ico" data-icon="camera"></span>
+              <span class="menu-text">捕捉高清剧照</span>
+              <kbd class="menu-kbd">P</kbd>
+            </button>
+
+            <div class="menu-sep"></div>
+            <div class="renderer-info">
+              <span class="menu-ico" data-icon="cpu" aria-hidden="true"></span>
+              <span class="menu-text">当前渲染模式</span>
+              <span id="renderer-mode" class="mono"></span>
+            </div>
+            <div class="renderer-info">
+              <span class="menu-ico" data-icon="layers" aria-hidden="true"></span>
+              <span class="menu-text">版本</span>
+              <span id="build-label" class="mono">v0.1.0 · 来源未知</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="cpane-group" class="glass-panel community-panel" hidden aria-labelledby="community-title">
+          <div class="blade-head">
+            <h2 class="blade-title" id="community-title">星落剧场社区</h2>
+            <button type="button" class="circle-btn" aria-label="关闭社区面板">
+              <span data-icon="close" data-size="14"></span>
+            </button>
+          </div>
+          <p class="qr-meta-text">分享你拍下的剧照，聊聊下一幕想看什么。</p>
+          <div class="qr-card-well" hidden>
+            <img id="img-qr-group" class="qr-frame" alt="交流群二维码" />
+            <p class="qr-meta-text">扫码加入星落剧场交流群</p>
+            <a class="ghost-btn" href="https://github.com/Innovgame/starfall" target="_blank" rel="noopener noreferrer">
+              <span>在 GitHub 上查看项目</span>
+              <span data-icon="externalLink" data-size="12"></span>
+            </a>
+          </div>
+        </section>
+
+        <section id="cpane-tip" class="glass-panel community-panel" hidden aria-labelledby="sponsor-title">
+          <div class="blade-head">
+            <h2 class="blade-title" id="sponsor-title">赞助星落剧场</h2>
+            <button type="button" class="circle-btn" aria-label="关闭赞助面板">
+              <span data-icon="close" data-size="14"></span>
+            </button>
+          </div>
+          <p class="qr-meta-text">星落剧场免费开源。你的赞助将帮助我们维护项目、创作新场景。</p>
+          <div class="qr-card-well" hidden>
+            <span class="tip-badge wechat">微信扫码赞助</span>
+            <img id="img-qr-wechat" class="qr-frame" alt="微信赞赏码" />
+          </div>
+          <div class="qr-card-well" hidden>
+            <span class="tip-badge alipay">支付宝扫码赞助</span>
+            <img id="img-qr-alipay" class="qr-frame" alt="支付宝赞助码" />
+          </div>
+        </section>
+
+        <!-- MOBILE BOTTOM SHEET (< 768px · Theme & Stage) -->
+        <section id="mobile-sheet" class="glass-panel" hidden aria-label="快捷调节">
+          <div class="sheet-handle" data-sheet-handle="mobile" aria-hidden="true"></div>
+          <div class="sheet-head">
+            <h2 id="mobile-sheet-title" class="sheet-title">光影主题</h2>
+            <button type="button" id="btn-sheet-close" class="circle-btn" aria-label="收起面板">
+              <span data-icon="close" data-size="14"></span>
+            </button>
+          </div>
+          <div id="mobile-sheet-body" class="sheet-body"></div>
+        </section>
+
+        <!-- LI AUTO 32:9 DUAL-SCREEN CO-PILOT BLADE -->
+        <aside id="liauto-wing" class="glass-panel" aria-label="理想副驾全景互动卡">
+          <div class="blade-head">
+            <div class="blade-title-group">
+              <span class="blade-eyebrow">LI AUTO · CO-PILOT</span>
+              <h2 class="blade-title">副驾全景星穹</h2>
+            </div>
+            <button type="button" id="btn-liauto-collapse" class="circle-btn" aria-label="收起副驾面板">
+              <span data-icon="close" data-size="14"></span>
+            </button>
+          </div>
+          <div class="liauto-blessing">
+            <div id="liauto-title" class="liauto-blessing-title">Happy New Year</div>
+            <div id="liauto-to" class="liauto-blessing-to">TO: 亲爱的你</div>
+            <p id="liauto-lines" class="liauto-blessing-lines"></p>
+            <div class="liauto-blessing-foot">
+              <span id="liauto-sender">— 星穹之约 —</span>
+              <span id="liauto-theme-pill" class="mono">赤金烈焰</span>
+            </div>
+          </div>
+          <div class="liauto-grid">
+            <button type="button" id="btn-liauto-climax" class="liauto-touch-btn">
+              <span data-icon="flame" data-size="15"></span>
+              <span id="liauto-climax-label">烟花齐射</span>
+            </button>
+            <button type="button" id="btn-liauto-mode" class="liauto-touch-btn">
+              <span data-icon="layers" data-size="15"></span>
+              <span id="liauto-mode-label">星穹阵</span>
+            </button>
+            <button type="button" id="btn-liauto-music" class="liauto-touch-btn">
+              <span data-icon="music" data-size="15"></span>
+              <span>切换乐章</span>
+            </button>
+            <button type="button" id="btn-liauto-studio" class="liauto-touch-btn">
+              <span data-icon="sparkles" data-size="15"></span>
+              <span>创作定制</span>
+            </button>
+          </div>
+        </aside>
+        <button type="button" id="btn-liauto-restore" class="glass-bar" hidden>
+          <span data-icon="sparkles" data-size="14"></span>
+          <span>副驾互动卡</span>
+        </button>
+      </div>
+
+      <!-- CALLIGRAPHIC OPENING GREETING CARD (Shared link invitation & preview) -->
+      <div id="blessing-finale-overlay" class="hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="专属星穹贺卡">
+        <div class="finale-card glass-panel">
+          <span id="finale-eyebrow" class="finale-eyebrow">STARFALL INVITATION</span>
+          <h2 id="finale-heading" class="finale-heading">Happy New Year</h2>
+          <div id="finale-to" class="finale-to">TO: 亲爱的你</div>
+          <div id="finale-lines" class="finale-lines"></div>
+          <div class="finale-divider" aria-hidden="true"></div>
+          <div id="finale-sender" class="finale-sender">— 星穹之约 —</div>
+          <div class="finale-cta-row">
+            <button type="button" id="btn-finale-enter-audio" class="atelier-btn">
+              <span data-icon="music" data-size="14"></span>
+              <span>开启音乐 · 步入星穹</span>
+            </button>
+            <button type="button" id="btn-finale-close" class="ghost-btn">静默观赏</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOAST NOTIFICATION -->
+      <div id="toast" class="glass-bar" role="status" aria-live="polite" hidden>
+        <span id="toast-icon" data-icon="sparkles" data-size="14"></span>
+        <img id="toast-thumb" alt="" />
+        <div>
+          <span id="toast-text"></span>
+          <small id="toast-sub" class="mono"></small>
+        </div>
+      </div>
+
+      <!-- FIRST-PAINT LOADING CURTAIN (24-cell segmented rail) -->
+      <div id="curtain" aria-label="正在点亮星落剧场">
+        <div class="loading-card">
+          <strong>STARFALL</strong>
+          <span id="load-pct" class="load-pct">0%</span>
+          <div id="load-rail" class="rail" aria-hidden="true"></div>
+          <span id="load-stage" class="load-stage">正在准备剧场…</span>
+        </div>
+      </div>
+
+      <!-- FATAL GRAPHICS FALLBACK -->
+      <div id="webgl-error" hidden role="alert">
+        <div class="error-card glass-panel">
+          <h2>无法启动 Starfall 星落剧场</h2>
+          <p id="webgl-error-text">请开启浏览器硬件加速后刷新页面，或尝试更新浏览器。</p>
+        </div>
+      </div>
+    </div>
+
+  <style id="gift-clean-mode">
+#hud,#blessing-finale-overlay{display:none!important}
+</style>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  if (!params.has("clean")) return;
+  document.documentElement.classList.add("gift-clean");
+
+  const blocked = /手势|摄像头|回忆相册|照片|相册|照片墙|画廊|上传|分享|定制|编辑祝福|祝福与|导出|源码|操作指南|圣诞布置/;
+  const hideUnwanted = () => {
+    document.querySelectorAll("button, [role='button'], a").forEach((element) => {
+      const text = (element.textContent || "") + " " + (element.getAttribute("aria-label") || "");
+      if (!blocked.test(text)) return;
+      element.style.setProperty("display", "none", "important");
+      element.style.setProperty("visibility", "hidden", "important");
+      element.setAttribute("aria-hidden", "true");
+    });
+  };
+
+  hideUnwanted();
+  const observer = new MutationObserver(hideUnwanted);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  const timer = setInterval(hideUnwanted, 350);
+  setTimeout(() => {
+    clearInterval(timer);
+    observer.disconnect();
+  }, 15000);
+})();
+</script>
+</body>
+</html>
