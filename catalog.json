@@ -3,6 +3,7 @@
   "defaultGift": "apple",
   "gifts": {
     "galaxy": {
+      "weight": 8,
       "number": "1208",
       "overline": "一份从星河寄来的心意",
       "title": "恭喜你",
@@ -14,7 +15,7 @@
       "note": "礼盒已经系好，只等你亲手打开",
       "effectName": "星河圣诞树",
       "shortName": "星河",
-      "effectUrl": "./effects/galaxy/?autostart=1&clean=1&v=batch2fix2",
+      "effectUrl": "./effects/galaxy/?autostart=1&clean=1&v=weighted1",
       "theme": {
         "accent": "#ffd66b",
         "accentSoft": "#fff0bf",
@@ -27,6 +28,7 @@
       }
     },
     "starlit-dream": {
+      "weight": 16,
       "number": "1226",
       "overline": "每一颗星，都在向你赶来",
       "title": "恭喜你",
@@ -38,7 +40,7 @@
       "note": "轻触后，一粒光点会开始生长成整棵圣诞树",
       "effectName": "鎏金星河 · 圣夜织梦",
       "shortName": "圣夜织梦",
-      "effectUrl": "./effects/starlit-dream/?mute&q=0.75&step=2&clean=1&v=batch2fix2",
+      "effectUrl": "./effects/starlit-dream/?mute&q=0.75&step=2&clean=1&v=weighted1",
       "theme": {
         "accent": "#ffd37a",
         "accentSoft": "#fff0c8",
@@ -51,6 +53,7 @@
       }
     },
     "cosmic-crystal": {
+      "weight": 40,
       "number": "1218",
       "overline": "宇宙刚刚为你亮起",
       "title": "恭喜你",
@@ -62,7 +65,7 @@
       "note": "从宇宙大爆炸到晶钻成树，完整过程会自动开始",
       "effectName": "星河凝树 · 宇宙水晶",
       "shortName": "宇宙水晶",
-      "effectUrl": "./effects/cosmic-crystal/?clean=1&v=batch2fix2",
+      "effectUrl": "./effects/cosmic-crystal/?clean=1&v=weighted1",
       "theme": {
         "accent": "#d9e8ff",
         "accentSoft": "#f5f9ff",
@@ -75,6 +78,7 @@
       }
     },
     "apple": {
+      "weight": 10,
       "number": "1224",
       "overline": "今日限定 · 为你而来",
       "title": "恭喜你",
@@ -86,7 +90,7 @@
       "note": "轻触后，星光会先汇聚成祝福，再开始生成圣诞树",
       "effectName": "极光圣诞树",
       "shortName": "极光",
-      "effectUrl": "./effects/aurora/?autostart=1&clean=1&v=batch2fix2",
+      "effectUrl": "./effects/aurora/?autostart=1&clean=1&v=weighted1",
       "theme": {
         "accent": "#ffd58a",
         "accentSoft": "#ffe9bc",
@@ -99,6 +103,7 @@
       }
     },
     "starfall": {
+      "weight": 16,
       "number": "1221",
       "overline": "今晚，星光为你首映",
       "title": "恭喜你",
@@ -110,7 +115,7 @@
       "note": "轻触后，电影级星落与圣诞树生成会自动开场",
       "effectName": "Starfall · 星落剧场",
       "shortName": "星落剧场",
-      "effectUrl": "./effects/starfall/?scene=christmas&clean=1&v=batch2fix2",
+      "effectUrl": "./effects/starfall/?scene=christmas&clean=1&v=weighted1",
       "theme": {
         "accent": "#ffd0a6",
         "accentSoft": "#fff0e1",
@@ -123,6 +128,7 @@
       }
     },
     "pink-crystal": {
+      "weight": 10,
       "number": "1219",
       "overline": "冰晶星门，为今晚打开",
       "title": "恭喜你",
@@ -134,7 +140,7 @@
       "note": "礼盒、碎晶与圣诞树会完整地为你演绎",
       "effectName": "Pink Crystal · 粉晶树",
       "shortName": "粉晶树",
-      "effectUrl": "./effects/pink-crystal/?code=0&clean=1&v=batch2fix2",
+      "effectUrl": "./effects/pink-crystal/?code=0&clean=1&v=weighted1",
       "theme": {
         "accent": "#ffc3e3",
         "accentSoft": "#fff0f8",

@@ -123,16 +123,25 @@ function setupDeveloperMode(catalog, initialGiftId) {
   selectDeveloperGift(initialGiftId);
 }
 
-function pickRandomGift(allowedIds) {
+function pickRandomGift(gifts, allowedIds) {
+  const weighted = allowedIds.map((id) => ({ id, weight: Math.max(1, Number(gifts[id].weight) || 1) }));
+  const total = weighted.reduce((sum, entry) => sum + entry.weight, 0);
+  let roll;
   if (typeof globalThis.crypto?.getRandomValues === "function") {
     const values = new Uint32Array(1);
-    const ceiling = Math.floor(0x100000000 / allowedIds.length) * allowedIds.length;
+    const ceiling = Math.floor(0x100000000 / total) * total;
     do {
       globalThis.crypto.getRandomValues(values);
     } while (values[0] >= ceiling);
-    return allowedIds[values[0] % allowedIds.length];
+    roll = values[0] % total;
+  } else {
+    roll = Math.floor(Math.random() * total);
   }
-  return allowedIds[Math.floor(Math.random() * allowedIds.length)];
+  for (const entry of weighted) {
+    roll -= entry.weight;
+    if (roll < 0) return entry.id;
+  }
+  return weighted.at(-1).id;
 }
 
 function toKebabCase(value) {
@@ -312,7 +321,7 @@ async function init() {
         ? rememberedGiftId
         : devMode
           ? giftIds[0]
-          : pickRandomGift(giftIds);
+          : pickRandomGift(catalog.gifts, giftIds);
     if (devMode) setupDeveloperMode(catalog, giftId);
     else applyGift(catalog.gifts[giftId], giftId);
   } catch (error) {
