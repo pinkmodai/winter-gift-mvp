@@ -177,6 +177,13 @@ button {
   text-transform: uppercase;
 }
 
+.partner-logo {
+  display: block;
+  width: clamp(146px, 17vw, 220px);
+  height: auto;
+  filter: drop-shadow(0 5px 16px rgba(0, 0, 0, 0.22));
+}
+
 .brand-mark {
   display: grid;
   width: 34px;
@@ -1148,6 +1155,10 @@ body.is-opening .orbit {
   .brand-mark {
     width: 30px;
     height: 30px;
+  }
+
+  .partner-logo {
+    width: clamp(126px, 38vw, 158px);
   }
 
   .edition > span {
