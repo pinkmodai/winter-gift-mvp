@@ -121,6 +121,102 @@
         "skyTop": "#3a253a",
         "skyBottom": "#0e0814"
       }
+    },
+    "pink-crystal": {
+      "number": "1219",
+      "overline": "冰晶星门，为今晚打开",
+      "title": "恭喜你",
+      "headline": "收到今天的粉晶星河",
+      "message": "穿过水晶星门，礼盒会化作星尘，碎晶在夜空中爆开，再重新聚成一棵为你亮起的粉晶圣诞树。",
+      "seal": "粉晶成愿",
+      "giftKind": "粉晶星礼",
+      "button": "打开冰晶星门",
+      "note": "礼盒、碎晶与圣诞树会完整地为你演绎",
+      "effectName": "Pink Crystal · 粉晶树",
+      "shortName": "粉晶树",
+      "effectUrl": "./effects/pink-crystal/?code=0&clean=1&v=batch2",
+      "theme": {
+        "accent": "#ffc3e3",
+        "accentSoft": "#fff0f8",
+        "glow": "#e36dab",
+        "boxTop": "#fff0f7",
+        "boxBottom": "#9b4c79",
+        "ribbon": "#ffd0e8",
+        "skyTop": "#3b2140",
+        "skyBottom": "#100815"
+      }
+    },
+    "snow-particle": {
+      "number": "1214",
+      "overline": "雪夜里，星光正在聚拢",
+      "title": "恭喜你",
+      "headline": "获得今天的极光雪夜",
+      "message": "漫天粒子会沿着螺旋轨迹聚成树冠，极光、雪山和星雪都为你亮起。愿这个冬夜，所有等待都有回应。",
+      "seal": "雪夜生光",
+      "giftKind": "极光雪礼",
+      "button": "唤醒雪夜圣诞树",
+      "note": "进入后，约五万颗粒子会自动聚成圣诞树",
+      "effectName": "极光雪夜粒子树",
+      "shortName": "极光雪夜",
+      "effectUrl": "./effects/snow-particle/?nocam&snow&clean=1&v=batch2",
+      "theme": {
+        "accent": "#ffd7a1",
+        "accentSoft": "#fff2df",
+        "glow": "#5fc8a4",
+        "boxTop": "#fff1df",
+        "boxBottom": "#9a583f",
+        "ribbon": "#f4c57d",
+        "skyTop": "#243c37",
+        "skyBottom": "#081517"
+      }
+    },
+    "meteor": {
+      "number": "1217",
+      "overline": "一颗流星，听见了你的愿望",
+      "title": "恭喜你",
+      "headline": "收到今天的流星法阵",
+      "message": "流星落入星海，六芒法阵会在湖面绽放，星尘从法阵中反重力升起，慢慢长成暗粉色的圣诞树。",
+      "seal": "流星有愿",
+      "giftKind": "流星星晶",
+      "button": "接住这颗流星",
+      "note": "从流星落湖到冰晶成树，故事会自动开始",
+      "effectName": "流星冰晶法阵",
+      "shortName": "流星法阵",
+      "effectUrl": "./effects/meteor/?autostart=1&sound=0&code=0&clean=1&v=batch2",
+      "theme": {
+        "accent": "#ffc5e4",
+        "accentSoft": "#fff0f8",
+        "glow": "#cf78bd",
+        "boxTop": "#fff0f8",
+        "boxBottom": "#7b416f",
+        "ribbon": "#f7c3e3",
+        "skyTop": "#352039",
+        "skyBottom": "#0d0713"
+      }
+    },
+    "pink-galaxy": {
+      "number": "1209",
+      "overline": "礼盒里，藏着一整条银河",
+      "title": "恭喜你",
+      "headline": "收到今天的粉粉星河",
+      "message": "轻轻打开礼盒，粉色星尘会沿着旋臂升起，一颗颗聚成会发光的圣诞树。愿你的心愿都被温柔收藏。",
+      "seal": "粉星入愿",
+      "giftKind": "粉色礼盒",
+      "button": "拆开礼盒，看见粉色星河",
+      "note": "礼盒会自动打开，粉色粒子随后长成圣诞树",
+      "effectName": "Pink Galaxy · 礼物树",
+      "shortName": "粉粉星河",
+      "effectUrl": "./effects/pink-galaxy/?clean=1&v=batch2",
+      "theme": {
+        "accent": "#ff9fce",
+        "accentSoft": "#ffe5f3",
+        "glow": "#dd5eaa",
+        "boxTop": "#ffe8f5",
+        "boxBottom": "#8d3e72",
+        "ribbon": "#ffb8dc",
+        "skyTop": "#35203d",
+        "skyBottom": "#0d0713"
+      }
     }
   }
 }

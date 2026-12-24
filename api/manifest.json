@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T13:04:20.522Z",
+  "generatedAt": "2026-12-24T13:07:48.241Z",
   "version": 1,
   "publicEntryUrl": "./",
   "gifts": {
@@ -22,6 +22,22 @@
     "starfall": {
       "effectName": "Starfall · 星落剧场",
       "effectUrl": "./effects/starfall/?scene=christmas&clean=1&v=batch1fix1"
+    },
+    "pink-crystal": {
+      "effectName": "Pink Crystal · 粉晶树",
+      "effectUrl": "./effects/pink-crystal/?code=0&clean=1&v=batch2"
+    },
+    "snow-particle": {
+      "effectName": "极光雪夜粒子树",
+      "effectUrl": "./effects/snow-particle/?nocam&snow&clean=1&v=batch2"
+    },
+    "meteor": {
+      "effectName": "流星冰晶法阵",
+      "effectUrl": "./effects/meteor/?autostart=1&sound=0&code=0&clean=1&v=batch2"
+    },
+    "pink-galaxy": {
+      "effectName": "Pink Galaxy · 礼物树",
+      "effectUrl": "./effects/pink-galaxy/?clean=1&v=batch2"
     }
   }
 }
