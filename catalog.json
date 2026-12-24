@@ -2,30 +2,6 @@
   "version": 1,
   "defaultGift": "apple",
   "gifts": {
-    "apple": {
-      "number": "1224",
-      "overline": "今日限定 · 为你而来",
-      "title": "恭喜你",
-      "headline": "获得今天的平安果",
-      "message": "愿这一颗小小的平安果，替我们把平安、好运和闪闪发光的心意，郑重地送到你手里。",
-      "seal": "平安喜乐",
-      "giftKind": "平安果",
-      "button": "收下礼物，点亮我的圣诞树",
-      "note": "轻触后，有一棵专属圣诞树正等着为你亮起",
-      "effectName": "极光圣诞树",
-      "shortName": "极光",
-      "effectUrl": "./effects/aurora/?autostart=1&clean=1&v=batch1fix1",
-      "theme": {
-        "accent": "#ffd58a",
-        "accentSoft": "#ffe9bc",
-        "glow": "#ee7c65",
-        "boxTop": "#fff2d7",
-        "boxBottom": "#d95c50",
-        "ribbon": "#f8cb74",
-        "skyTop": "#102c32",
-        "skyBottom": "#07161d"
-      }
-    },
     "galaxy": {
       "number": "1208",
       "overline": "一份从星河寄来的心意",

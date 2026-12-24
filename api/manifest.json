@@ -1,12 +1,8 @@
 {
-  "generatedAt": "2026-12-24T13:00:36.607Z",
+  "generatedAt": "2026-12-24T13:04:20.522Z",
   "version": 1,
   "publicEntryUrl": "./",
   "gifts": {
-    "apple": {
-      "effectName": "极光圣诞树",
-      "effectUrl": "./effects/aurora/?autostart=1&clean=1&v=batch1fix1"
-    },
     "galaxy": {
       "effectName": "星河圣诞树",
       "effectUrl": "./effects/galaxy/?autostart=1&clean=1&v=batch1fix1"
