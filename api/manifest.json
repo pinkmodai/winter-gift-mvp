@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-24T11:17:11.120Z",
+  "generatedAt": "2026-12-24T11:32:55.691Z",
   "version": 1,
   "publicEntryUrl": "./",
   "gifts": {
     "apple": {
       "effectName": "极光圣诞树",
-      "effectUrl": "./effects/aurora/?autostart=1"
+      "effectUrl": "./effects/aurora/?autostart=1&clean=1"
     },
     "galaxy": {
       "effectName": "星河圣诞树",
-      "effectUrl": "./effects/galaxy/?autostart=1"
+      "effectUrl": "./effects/galaxy/?autostart=1&clean=1"
     },
     "stardust": {
       "effectName": "星尘圣诞树",
-      "effectUrl": "./effects/stardust/?autostart=1"
+      "effectUrl": "./effects/stardust/?inspect=1&autostart=1&fast=1&clean=1"
     },
     "aurora-letter": {
       "effectName": "极光来信圣诞树",
-      "effectUrl": "./effects/aurora-letter/?preview=1&autostart=1"
+      "effectUrl": "./effects/aurora-letter/?preview=1&autostart=1&lite=1&clean=1"
     },
     "warm-winter": {
       "effectName": "暖冬星河圣诞树",
-      "effectUrl": "./effects/warm-winter/?autostart=1"
+      "effectUrl": "./effects/warm-winter/?skipIntro=1&autostart=1&clean=1"
     }
   }
 }

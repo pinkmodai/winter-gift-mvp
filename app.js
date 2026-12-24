@@ -14,6 +14,8 @@ let chosenGiftId;
 let starField = [];
 let animationFrame = 0;
 let opening = false;
+let prefetchTimer = 0;
+let prefetchVersion = 0;
 
 function setText(id, value) {
   const element = byId(id);
@@ -43,6 +45,40 @@ function applyGift(gift, giftId) {
 
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = gift.theme.skyBottom;
+
+  scheduleEffectPrefetch(gift);
+}
+
+function scheduleEffectPrefetch(gift) {
+  window.clearTimeout(prefetchTimer);
+  const version = ++prefetchVersion;
+
+  prefetchTimer = window.setTimeout(async () => {
+    try {
+      const entryUrl = new URL(gift.effectUrl, window.location.href);
+      const response = await fetch(entryUrl, { cache: "force-cache" });
+      if (!response.ok || version !== prefetchVersion) return;
+
+      const documentFromEffect = new DOMParser().parseFromString(await response.text(), "text/html");
+      const resources = new Set();
+      documentFromEffect
+        .querySelectorAll('script[src], link[href][rel="stylesheet"], link[href][rel="modulepreload"]')
+        .forEach((element) => {
+          const rawUrl = element.getAttribute("src") || element.getAttribute("href");
+          if (!rawUrl) return;
+          const resourceUrl = new URL(rawUrl, entryUrl);
+          if (resourceUrl.origin === window.location.origin) resources.add(resourceUrl.href);
+        });
+
+      await Promise.allSettled(
+        [...resources].slice(0, 12).map((resourceUrl) =>
+          fetch(resourceUrl, { cache: "force-cache" }),
+        ),
+      );
+    } catch {
+      // Prefetch is best-effort; the normal claim flow remains authoritative.
+    }
+  }, 650);
 }
 
 function setupDeveloperMode(catalog, initialGiftId) {

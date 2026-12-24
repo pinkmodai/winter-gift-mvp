@@ -227,10 +227,35 @@
 <script>
 /* Added only to the deployment copy. The original effect project is untouched. */
 (() => {
-  if (!new URLSearchParams(location.search).has("autostart")) return;
+  const params = new URLSearchParams(location.search);
+  if (!params.has("autostart")) return;
+  const fast = params.has("fast");
+  const clean = params.has("clean");
   let attempts = 0;
   const timer = setInterval(() => {
     attempts += 1;
+    const introSkip = document.querySelector("[data-intro-skip]");
+    if (fast && introSkip) {
+      introSkip.click();
+      clearInterval(timer);
+      let revealAttempts = 0;
+      const revealFullTree = () => {
+        if (typeof window.christmasShow?.seek === "function") {
+          window.christmasShow.seek(18);
+          if (clean) {
+            setTimeout(() => {
+              window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyH", key: "h", bubbles: true }));
+            }, 500);
+          }
+          return;
+        }
+        revealAttempts += 1;
+        if (revealAttempts < 30) setTimeout(revealFullTree, 100);
+      };
+      setTimeout(revealFullTree, 100);
+      return;
+    }
+
     const igniteButton = document.querySelector("#btn-ignite");
     if (igniteButton) {
       if (document.querySelector("#ignite-overlay")?.classList.contains("ignited")) {
@@ -248,6 +273,36 @@
     }
     if (attempts >= 30) clearInterval(timer);
   }, 220);
+})();
+</script>
+<style id="gift-clean-mode">
+
+</style>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  if (!params.has("clean")) return;
+  document.documentElement.classList.add("gift-clean");
+
+  const blocked = /手势|摄像头|回忆相册|照片|相册|照片墙|画廊|上传|分享|定制|编辑祝福|祝福与|导出|源码|操作指南|圣诞布置/;
+  const hideUnwanted = () => {
+    document.querySelectorAll("button, [role='button'], a").forEach((element) => {
+      const text = (element.textContent || "") + " " + (element.getAttribute("aria-label") || "");
+      if (!blocked.test(text)) return;
+      element.style.setProperty("display", "none", "important");
+      element.style.setProperty("visibility", "hidden", "important");
+      element.setAttribute("aria-hidden", "true");
+    });
+  };
+
+  hideUnwanted();
+  const observer = new MutationObserver(hideUnwanted);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  const timer = setInterval(hideUnwanted, 350);
+  setTimeout(() => {
+    clearInterval(timer);
+    observer.disconnect();
+  }, 15000);
 })();
 </script>
 </body>

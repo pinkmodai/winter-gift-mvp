@@ -14,7 +14,7 @@
       "note": "轻触后，有一棵专属圣诞树正等着为你亮起",
       "effectName": "极光圣诞树",
       "shortName": "极光",
-      "effectUrl": "./effects/aurora/?autostart=1",
+      "effectUrl": "./effects/aurora/?autostart=1&clean=1",
       "theme": {
         "accent": "#ffd58a",
         "accentSoft": "#ffe9bc",
@@ -38,7 +38,7 @@
       "note": "礼盒已经系好，只等你亲手打开",
       "effectName": "星河圣诞树",
       "shortName": "星河",
-      "effectUrl": "./effects/galaxy/?autostart=1",
+      "effectUrl": "./effects/galaxy/?autostart=1&clean=1",
       "theme": {
         "accent": "#ffd66b",
         "accentSoft": "#fff0bf",
@@ -62,7 +62,7 @@
       "note": "轻触封印，让属于你的星尘慢慢亮起来",
       "effectName": "星尘圣诞树",
       "shortName": "星尘",
-      "effectUrl": "./effects/stardust/?autostart=1",
+      "effectUrl": "./effects/stardust/?inspect=1&autostart=1&fast=1&clean=1",
       "theme": {
         "accent": "#bfefff",
         "accentSoft": "#effcff",
@@ -86,7 +86,7 @@
       "note": "轻触信封，极光会为这份心意缓缓展开",
       "effectName": "极光来信圣诞树",
       "shortName": "极光来信",
-      "effectUrl": "./effects/aurora-letter/?preview=1&autostart=1",
+      "effectUrl": "./effects/aurora-letter/?preview=1&autostart=1&lite=1&clean=1",
       "theme": {
         "accent": "#c8f2ff",
         "accentSoft": "#f0fcff",
@@ -110,7 +110,7 @@
       "note": "轻触礼物，让八万二千颗星光慢慢聚成圣诞树",
       "effectName": "暖冬星河圣诞树",
       "shortName": "暖冬",
-      "effectUrl": "./effects/warm-winter/?autostart=1",
+      "effectUrl": "./effects/warm-winter/?skipIntro=1&autostart=1&clean=1",
       "theme": {
         "accent": "#ffd0a1",
         "accentSoft": "#fff2e5",

@@ -161,5 +161,35 @@
         });
       })();
     </script>
-  </body>
+  <style id="gift-clean-mode">
+.gift-clean .topbar,.gift-clean .hero,.gift-clean .dock,.gift-clean .footer{display:none!important;visibility:hidden!important}
+</style>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  if (!params.has("clean")) return;
+  document.documentElement.classList.add("gift-clean");
+
+  const blocked = /手势|摄像头|回忆相册|照片|相册|照片墙|画廊|上传|分享|定制|编辑祝福|祝福与|导出|源码|操作指南|圣诞布置/;
+  const hideUnwanted = () => {
+    document.querySelectorAll("button, [role='button'], a").forEach((element) => {
+      const text = (element.textContent || "") + " " + (element.getAttribute("aria-label") || "");
+      if (!blocked.test(text)) return;
+      element.style.setProperty("display", "none", "important");
+      element.style.setProperty("visibility", "hidden", "important");
+      element.setAttribute("aria-hidden", "true");
+    });
+  };
+
+  hideUnwanted();
+  const observer = new MutationObserver(hideUnwanted);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  const timer = setInterval(hideUnwanted, 350);
+  setTimeout(() => {
+    clearInterval(timer);
+    observer.disconnect();
+  }, 15000);
+})();
+</script>
+</body>
 </html>
