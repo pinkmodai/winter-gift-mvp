@@ -1,37 +1,37 @@
 {
-  "generatedAt": "2026-12-24T13:47:44.908Z",
+  "generatedAt": "2026-12-24T13:51:35.703Z",
   "version": 1,
   "publicEntryUrl": "./",
   "gifts": {
     "galaxy": {
       "effectName": "星河圣诞树",
       "effectUrl": "./effects/galaxy/?autostart=1&clean=1&v=dynamic1",
-      "weight": 8
+      "weight": 6
     },
     "starlit-dream": {
       "effectName": "鎏金星河 · 圣夜织梦",
       "effectUrl": "./effects/starlit-dream/?mute&q=0.75&step=2&clean=1&v=dynamic1",
-      "weight": 16
+      "weight": 14
     },
     "cosmic-crystal": {
       "effectName": "星河凝树 · 宇宙水晶",
       "effectUrl": "./effects/cosmic-crystal/?clean=1&v=dynamic1",
-      "weight": 40
+      "weight": 50
     },
     "apple": {
       "effectName": "极光圣诞树",
       "effectUrl": "./effects/aurora/?autostart=1&clean=1&v=dynamic1",
-      "weight": 10
+      "weight": 8
     },
     "starfall": {
       "effectName": "Starfall · 星落剧场",
       "effectUrl": "./effects/starfall/?scene=christmas&clean=1&v=dynamic1",
-      "weight": 16
+      "weight": 14
     },
     "pink-crystal": {
       "effectName": "Pink Crystal · 粉晶树",
       "effectUrl": "./effects/pink-crystal/?code=0&clean=1&v=dynamic1",
-      "weight": 10
+      "weight": 8
     }
   }
 }

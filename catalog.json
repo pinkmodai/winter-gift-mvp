@@ -3,7 +3,7 @@
   "defaultGift": "apple",
   "gifts": {
     "galaxy": {
-      "weight": 8,
+      "weight": 6,
       "number": "1208",
       "overline": "一份从星河寄来的心意",
       "title": "恭喜你",
@@ -28,7 +28,7 @@
       }
     },
     "starlit-dream": {
-      "weight": 16,
+      "weight": 14,
       "number": "1226",
       "overline": "每一颗星，都在向你赶来",
       "title": "恭喜你",
@@ -53,7 +53,7 @@
       }
     },
     "cosmic-crystal": {
-      "weight": 40,
+      "weight": 50,
       "number": "1218",
       "overline": "宇宙刚刚为你亮起",
       "title": "恭喜你",
@@ -78,7 +78,7 @@
       }
     },
     "apple": {
-      "weight": 10,
+      "weight": 8,
       "number": "1224",
       "overline": "今日限定 · 为你而来",
       "title": "恭喜你",
@@ -103,7 +103,7 @@
       }
     },
     "starfall": {
-      "weight": 16,
+      "weight": 14,
       "number": "1221",
       "overline": "今晚，星光为你首映",
       "title": "恭喜你",
@@ -128,7 +128,7 @@
       }
     },
     "pink-crystal": {
-      "weight": 10,
+      "weight": 8,
       "number": "1219",
       "overline": "冰晶星门，为今晚打开",
       "title": "恭喜你",
