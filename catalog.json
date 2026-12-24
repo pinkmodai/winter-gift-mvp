@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "defaultGift": "apple",
+  "gifts": {
+    "apple": {
+      "number": "1224",
+      "overline": "今日限定 · 为你而来",
+      "title": "恭喜你",
+      "headline": "获得今天的平安果",
+      "message": "愿这一颗小小的平安果，替我们把平安、好运和闪闪发光的心意，郑重地送到你手里。",
+      "seal": "平安喜乐",
+      "giftKind": "平安果",
+      "button": "收下礼物，点亮我的圣诞树",
+      "note": "轻触后，有一棵专属圣诞树正等着为你亮起",
+      "effectName": "极光圣诞树",
+      "shortName": "极光",
+      "effectUrl": "./effects/aurora/?autostart=1",
+      "theme": {
+        "accent": "#ffd58a",
+        "accentSoft": "#ffe9bc",
+        "glow": "#ee7c65",
+        "boxTop": "#fff2d7",
+        "boxBottom": "#d95c50",
+        "ribbon": "#f8cb74",
+        "skyTop": "#102c32",
+        "skyBottom": "#07161d"
+      }
+    },
+    "galaxy": {
+      "number": "1208",
+      "overline": "一份从星河寄来的心意",
+      "title": "恭喜你",
+      "headline": "收到今天的星河赠礼",
+      "message": "今晚的星光特意绕了远路，只为把这份礼物准时交到你手里。愿你每一次抬头，都有好事发生。",
+      "seal": "星河长明",
+      "giftKind": "星河礼盒",
+      "button": "拆开礼物，见我的圣诞树",
+      "note": "礼盒已经系好，只等你亲手打开",
+      "effectName": "星河圣诞树",
+      "shortName": "星河",
+      "effectUrl": "./effects/galaxy/?autostart=1",
+      "theme": {
+        "accent": "#ffd66b",
+        "accentSoft": "#fff0bf",
+        "glow": "#cf78ff",
+        "boxTop": "#f9e9ff",
+        "boxBottom": "#6e3f9b",
+        "ribbon": "#ffd76a",
+        "skyTop": "#211536",
+        "skyBottom": "#090715"
+      }
+    },
+    "stardust": {
+      "number": "1225",
+      "overline": "圣诞限定 · 星愿已送达",
+      "title": "恭喜你",
+      "headline": "获得今天这颗星愿",
+      "message": "有人把最亮的一点星光装进了礼物里。现在它属于你，愿接下来的每一个愿望，都被温柔回应。",
+      "seal": "愿望成真",
+      "giftKind": "星愿礼盒",
+      "button": "打开星愿，点亮我的圣诞树",
+      "note": "轻触封印，让属于你的星尘慢慢亮起来",
+      "effectName": "星尘圣诞树",
+      "shortName": "星尘",
+      "effectUrl": "./effects/stardust/?autostart=1",
+      "theme": {
+        "accent": "#bfefff",
+        "accentSoft": "#effcff",
+        "glow": "#6db6ff",
+        "boxTop": "#ecfbff",
+        "boxBottom": "#337ca1",
+        "ribbon": "#fff0ba",
+        "skyTop": "#102a49",
+        "skyBottom": "#050d1c"
+      }
+    },
+    "aurora-letter": {
+      "number": "1206",
+      "overline": "追着极光而来的信",
+      "title": "恭喜你",
+      "headline": "收到今天的极光来信",
+      "message": "极光越过雪夜，把这封特意写给她的信送到你手里。愿每一次抬头，都有好消息回应你。",
+      "seal": "一路有光",
+      "giftKind": "极光信笺",
+      "button": "打开来信，点亮我的圣诞树",
+      "note": "轻触信封，极光会为这份心意缓缓展开",
+      "effectName": "极光来信圣诞树",
+      "shortName": "极光来信",
+      "effectUrl": "./effects/aurora-letter/?preview=1&autostart=1",
+      "theme": {
+        "accent": "#c8f2ff",
+        "accentSoft": "#f0fcff",
+        "glow": "#65b7cc",
+        "boxTop": "#eafcff",
+        "boxBottom": "#3c8294",
+        "ribbon": "#f8d898",
+        "skyTop": "#173342",
+        "skyBottom": "#07131d"
+      }
+    },
+    "warm-winter": {
+      "number": "1222",
+      "overline": "暖冬限定 · 星河已抵达",
+      "title": "恭喜你",
+      "headline": "收到今天的暖冬星河",
+      "message": "冬夜很冷，但这颗星是暖的。愿它把一段柔软的好心情、一点勇气和许多好天气一起送给你。",
+      "seal": "一路向暖",
+      "giftKind": "暖冬星愿",
+      "button": "打开星愿，看看我的暖冬树",
+      "note": "轻触礼物，让八万二千颗星光慢慢聚成圣诞树",
+      "effectName": "暖冬星河圣诞树",
+      "shortName": "暖冬",
+      "effectUrl": "./effects/warm-winter/?autostart=1",
+      "theme": {
+        "accent": "#ffd0a1",
+        "accentSoft": "#fff2e5",
+        "glow": "#f27a5d",
+        "boxTop": "#fff5e9",
+        "boxBottom": "#b75540",
+        "ribbon": "#f5c36e",
+        "skyTop": "#3c2b2f",
+        "skyBottom": "#120d18"
+      }
+    }
+  }
+}
