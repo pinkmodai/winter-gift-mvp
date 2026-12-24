@@ -33,7 +33,7 @@
     <div id="error" role="alert" hidden></div>
   </main>
   <script type="module">
-    import('./main.js').catch(error => {
+    import('./src/main.bundle.js').catch(error => {
       const notice = document.querySelector('#error');
       notice.textContent = `演出无法启动。${error.message}`;
       notice.hidden = false;

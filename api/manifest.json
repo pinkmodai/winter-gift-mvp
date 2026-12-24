@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:32:55.691Z",
+  "generatedAt": "2026-12-24T11:35:39.582Z",
   "version": 1,
   "publicEntryUrl": "./",
   "gifts": {
@@ -13,7 +13,7 @@
     },
     "stardust": {
       "effectName": "星尘圣诞树",
-      "effectUrl": "./effects/stardust/?inspect=1&autostart=1&fast=1&clean=1"
+      "effectUrl": "./effects/stardust/?quality=low&inspect=1&autostart=1&fast=1&clean=1"
     },
     "aurora-letter": {
       "effectName": "极光来信圣诞树",
