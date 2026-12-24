@@ -106,5 +106,88 @@
   }, 15000);
 })();
 </script>
+<style id="gift-code-wish-style">
+#gift-code-wish{position:fixed;right:clamp(18px,5vw,82px);top:48%;z-index:9000;width:min(390px,32vw);color:#f5f1e8;font-family:Georgia,"Noto Serif SC","Songti SC",serif;opacity:0;pointer-events:none;transform:translateY(-38%) translateX(18px);transition:opacity .8s ease,transform .8s ease}
+#gift-code-wish.is-visible{opacity:1;transform:translateY(-50%) translateX(0)}
+.gift-wish-kicker{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--gift-wish-tint,#f6dc9c);font:500 9px/1.3 Consolas,monospace;letter-spacing:.24em}
+.gift-wish-kicker:before,.gift-wish-kicker:after{height:1px;flex:1;background:linear-gradient(90deg,transparent,currentColor);content:"";opacity:.4}
+.gift-wish-title{margin:0 0 18px;font-size:clamp(28px,4vw,48px);font-weight:500;line-height:1.08;text-shadow:0 0 24px var(--gift-wish-glow,#a9c9ff)}
+.gift-wish-line{display:flex;gap:11px;margin:12px 0;align-items:baseline;font-size:clamp(13px,1.4vw,17px);line-height:1.85;letter-spacing:.06em}
+.gift-wish-index{color:var(--gift-wish-tint,#f6dc9c);font:400 9px/1.4 Consolas,monospace;opacity:.68}
+.gift-wish-char{opacity:.08;transition:opacity .25s ease,text-shadow .25s ease}
+.gift-wish-char.is-lit{opacity:1;text-shadow:0 0 12px var(--gift-wish-glow,#a9c9ff)}
+.gift-wish-cursor{display:inline-block;width:1px;height:1.25em;margin-left:4px;vertical-align:-.18em;background:var(--gift-wish-tint,#f6dc9c);box-shadow:0 0 9px var(--gift-wish-tint,#f6dc9c);animation:gift-wish-blink .8s steps(1) infinite}
+.gift-wish-en{margin:18px 0 0;color:rgba(245,241,232,.55);font-size:10px;font-style:italic;letter-spacing:.05em}
+@keyframes gift-wish-blink{50%{opacity:.15}}
+@media(max-width:760px){#gift-code-wish{right:20px;bottom:7vh;top:auto;left:20px;width:auto;padding:16px 18px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:rgba(4,7,14,.58);backdrop-filter:blur(14px);text-align:center;transform:translateY(18px)}
+#gift-code-wish.is-visible{transform:none}.gift-wish-title{margin-bottom:10px;font-size:30px}.gift-wish-line{justify-content:center;margin:6px 0;font-size:12px}.gift-wish-en{margin-top:10px}}
+</style>
+<aside id="gift-code-wish" aria-label="星光祝福">
+  <div class="gift-wish-kicker"><span>✦</span> STARLIGHT WISH <span>✦</span></div>
+  <h2 class="gift-wish-title"></h2>
+  <div class="gift-wish-lines"></div>
+  <p class="gift-wish-en"></p>
+</aside>
+<script>
+(() => {
+  const wish = document.querySelector("#gift-code-wish");
+  const titleEl = wish.querySelector(".gift-wish-title");
+  const linesEl = wish.querySelector(".gift-wish-lines");
+  const enEl = wish.querySelector(".gift-wish-en");
+  const title = "Merry Christmas";
+  const lines = ["愿你牵挂的人，这个冬天都好。","替他们许愿的时候，","记得给自己也留一个。"];
+  const english = "May this winter be kind to you, too.";
+  const readySelector = null;
+  const delayMs = 12600;
+  const chars = [];
+
+  function addChars(element, text) {
+    for (const char of text) {
+      const span = document.createElement("span");
+      span.className = "gift-wish-char";
+      span.textContent = char;
+      element.appendChild(span);
+      chars.push(span);
+    }
+  }
+
+  addChars(titleEl, title);
+  lines.forEach((line, index) => {
+    const row = document.createElement("p");
+    row.className = "gift-wish-line";
+    const number = document.createElement("span");
+    number.className = "gift-wish-index";
+    number.textContent = String(index + 1).padStart(2, "0");
+    const content = document.createElement("span");
+    addChars(content, "// " + line);
+    row.append(number, content);
+    linesEl.appendChild(row);
+  });
+  enEl.textContent = english;
+
+  function typeWish() {
+    wish.classList.add("is-visible");
+    let index = 0;
+    const type = () => {
+      if (index >= chars.length) return;
+      chars[index].classList.add("is-lit");
+      index += 1;
+      setTimeout(type, 42 + Math.random() * 45);
+    };
+    setTimeout(type, 520);
+  }
+
+  if (readySelector) {
+    const timer = setInterval(() => {
+      if (document.querySelector(readySelector)) {
+        clearInterval(timer);
+        setTimeout(typeWish, delayMs);
+      }
+    }, 250);
+  } else {
+    setTimeout(typeWish, delayMs);
+  }
+})();
+</script>
 </body>
 </html>
